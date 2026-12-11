@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A Rose for Shruti</title>
+<title>A Rose for Anwesha</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&family=Cormorant+Garamond:ital,wght@1,500&display=swap" rel="stylesheet">
@@ -11,7 +11,7 @@
 /*
 VOICE: tender, quiet, a gift — one object, lots of dark air.
 IDEA: a spring tree lets go of its blossoms, the petals gather into one rose, and the wind writes her name.
-PICTURE: 3D cherry tree → falling petals → a real 3D rose → a gust carries rose petals into "Shruti".
+PICTURE: 3D cherry tree → falling petals → a real 3D rose → a gust carries rose petals into "Anwesha".
 COLOUR and TYPE: black, blossom pink turning to deep crimson, a thin green stem; Great Vibes script for the name.
 LAYOUT: tree/rose in the upper-middle, the name glowing beneath, hint at the bottom, replay top-right.
 */
@@ -68,10 +68,10 @@ body{
 </head>
 <body>
 <canvas id="g" aria-hidden="true"></canvas>
-<canvas id="c" aria-label="A cherry tree whose falling petals gather into a 3D red rose, then the wind writes Shruti in petals"></canvas>
+<canvas id="c" aria-label="A cherry tree whose falling petals gather into a 3D red rose, then the wind writes Anwesha in petals"></canvas>
 <div id="probe"></div>
 <div class="fallback" id="fb" aria-hidden="true">🌹</div>
-<h1 class="name" id="name">Shruti</h1>
+<h1 class="name" id="name">Anwesha</h1>
 <p class="hint" id="hint">drag to spin · tap for petals</p>
 <button class="replay" id="replay" aria-label="Replay the blossom animation">
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 3v6h6"/></svg>
@@ -336,7 +336,7 @@ function updateBlossoms(T) {
   blossoms.instanceColor.needsUpdate = true;
 }
 
-/* ---------- the wind writes "Shruti" in rose petals ---------- */
+/* ---------- the wind writes "Anwesha" in rose petals ---------- */
 const T_WIND = 9.4, NAME_FONT = '"Dancing Script", cursive';
 const NL = small ? 1300 : 1800, LD = 4;         // petal count, distance of the name plane from the camera
 const camGroup = new THREE.Group();
@@ -376,7 +376,7 @@ function nameLayout(W, H) {
   const safe = document.getElementById('probe').offsetHeight || 0;
   let fs = Math.min(170, W * 0.34, H * 0.15);
   gx.font = '700 ' + fs + 'px ' + NAME_FONT;
-  const w = gx.measureText('Shruti').width;
+  const w = gx.measureText('Anwesha').width;
   if (w > W * 0.86) fs *= W * 0.86 / w;
   const bottom = safe + Math.max(46, Math.min(96, H * 0.09));
   return {fs, x: W / 2, y: H - bottom - fs * 0.32};
@@ -392,13 +392,13 @@ function layoutName() {
   gx.clearRect(0, 0, W, H);
   gx.font = font; gx.textAlign = 'center'; gx.textBaseline = 'alphabetic';
   gx.shadowColor = 'rgba(255,30,100,1)'; gx.fillStyle = 'rgba(255,110,150,.55)';
-  gx.shadowBlur = 40; gx.fillText('Shruti', nameBox.x, nameBox.y);
-  gx.shadowBlur = 18; gx.fillText('Shruti', nameBox.x, nameBox.y);
+  gx.shadowBlur = 40; gx.fillText('Anwesha', nameBox.x, nameBox.y);
+  gx.shadowBlur = 18; gx.fillText('Anwesha', nameBox.x, nameBox.y);
   // sample the letter shapes
   const off = document.createElement('canvas'); off.width = W; off.height = H;
   const ox = off.getContext('2d');
   ox.font = font; ox.textAlign = 'center'; ox.textBaseline = 'alphabetic'; ox.fillStyle = '#fff';
-  ox.fillText('Shruti', nameBox.x, nameBox.y);
+  ox.fillText('Anwesha', nameBox.x, nameBox.y);
   const x0 = 0, y0 = Math.max(0, Math.floor(nameBox.y - nameBox.fs * 1.1)), y1 = Math.min(H, Math.ceil(nameBox.y + nameBox.fs * 0.5));
   const img = ox.getImageData(x0, y0, W, y1 - y0).data, iw = W;
   const ink = [];
